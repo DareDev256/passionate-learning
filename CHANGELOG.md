@@ -1,5 +1,66 @@
 # Changelog
 
+## [0.22.0] - 2026-04-09
+
+### Added
+- **Daily Challenge Banner** (`components/game/DailyChallengeBanner.tsx`) — Player-facing engagement component that surfaces the date-seeded daily challenge engine as an interactive banner. Features: live midnight countdown timer (60s refresh), focus category display with separator-to-space formatting, animated bonus multiplier badge (1.5×–3× with breathing glow), item count, completion state with accuracy/time/XP results and perfect score detection with spring animation, "START CHALLENGE" CTA with callback. Empty catalog returns null (no empty state noise). WCAG 2.2 AA compliant (ARIA labels, region landmark). Framer Motion stagger animations matching codebase patterns.
+- **PlayerInsights integration** — `DailyChallengeBanner` added at the top of the PlayerInsights dashboard (above Learning Pulse), with `onStartDailyChallenge` callback prop threaded through.
+- **19 new tests** (530→549 total) — `dailyChallengeBanner.test.ts` covering: challenge generation data contract (non-empty items, empty catalog hiding, displayable category, multiplier bounds, future expiry), completed state rendering data (perfect accuracy detection, non-perfect exclusion, bonusXP engine calculation match, partial completion XP), countdown timer data (hours+minutes, minutes-only, expired, zero-minute boundary), category display formatting (underscores/dots/hyphens to spaces, empty-to-MIXED fallback), and single-item catalog edge cases (1-item generation, single-category focus).
+
+## [0.21.1] - 2026-04-09
+
+### Added
+- **13 critical-path edge-case tests** (517→530 total) — `autoSelect-critical-paths.test.ts` targeting untested boundaries across the auto-select pipeline: zero-timestamp FSRS `lastReview` guards (prevents false recall-bonus on never-reviewed cards), fractional slot rounding (`floor()` zeroing out review phase at low ratios), `reviewCount` arithmetic verification (review + recall-bonus sum correctness), `dominantReason` tie-breaking stability (valid reason selected when counts tie), `selectItems` oldest-seen ranking (correct ordering when all items have scores, unseen-always-first guarantee), `describeSession` weak-area-only and all-bonus sessions, and `analyzeDifficulty` single-item threshold precision at exact promote/demote boundaries (85%/84%/49%).
+
+## [0.21.0] - 2026-04-09
+
+### Added
+- **Recall Rewards Engine** (`lib/recallRewards.ts`) — Pure-function engine that surfaces the delayed-reward XP system as player-facing reward windows. Scans all item scores to identify: items currently in a 7-day (2×) or 30-day (3×) recall bonus window (claimable now), and items approaching the 7-day threshold within a configurable lookahead (upcoming). Computes total claimable XP. Tier-sorted output (3× before 2×), injectable timestamps for deterministic testing.
+- **Recall Rewards Component** (`components/game/RecallRewards.tsx`) — Interactive tracker showing claimable and upcoming XP multiplier opportunities. Animated pulsing "CLAIM NOW" badges for eligible items, countdown days for upcoming windows, tier-colored reward badges (2×/3×), total claimable XP counter with breathing animation. Empty-state messaging for new players. WCAG 2.2 AA compliant (ARIA labels, region landmarks). Framer Motion stagger animations.
+- **16 new tests** (501→517 total) — `recallRewards.test.ts` covering: empty scores, zero-attempt filtering, 7-day/30-day boundary precision (exact boundary + claimable detection), upcoming window lookahead (within/outside range, custom lookahead), tier sort order (3× before 2×), daysUntil ascending sort, claimableXP calculation (mixed tiers, custom baseXP), bulk performance (100 items), and `countRewards` aggregation.
+- **PlayerInsights integration** — `RecallRewards` component added to the PlayerInsights dashboard between Learning Velocity and Category Strengths sections.
+
+## [0.20.1] - 2026-04-08
+
+### Changed
+- **JSDoc coverage** — Added comprehensive documentation to all 10 interfaces and 1 type alias in `types/game.ts` (`ContentItem`, `Enrichment`, `Category`, `Level`, `GameState`, `UserProgress`, `ItemScore`, `GameResults`, `MasteryCheck`, `CategoryType`). Every field now has a JSDoc comment explaining its purpose, valid ranges, and how it connects to other systems (difficulty engine, session planner, FSRS scheduler). These are the foundational types every game inherits — previously zero documentation.
+- **Session planner types** — Added JSDoc to `SessionItemReason`, `SessionItem`, and `SessionPlan` in `sessionPlanner.ts`. Reason type now documents all 4 variants with behavioral notes (XP multipliers, accuracy thresholds). `SessionPlan` fields document their computation sources.
+- **README architecture section** — Added "Auto-Select Architecture" section with ASCII data-flow diagram showing how `useSessionPlanner` → `planSession` → FSRS/insights/difficulty engine → storage layer connect. Documents the 3-phase planning algorithm, priority ordering, deduplication strategy, and key design decisions (why reviews come first, how recall bonuses motivate, why weak categories get dedicated slots).
+
+## [0.20.0] - 2026-04-08
+
+### Added
+- **Knowledge Decay Panel** (`components/game/KnowledgeDecayPanel.tsx`) — Interactive FSRS-powered knowledge health dashboard that surfaces the decay predictor engine as a player-facing visualization. Features: animated SVG health ring (0-100 score with spring physics and neon glow), 5-horizon selector (1/3/7/14/30 days), per-category risk breakdown with urgency badges (critical/warning/stable), scrollable at-risk item list with color-coded retention dots and days-until-threshold countdowns. Empty-state messaging for new players. Connects directly to `knowledgeDecay.ts` engine built in v0.19.0. WCAG 2.2 AA compliant (ARIA labels, keyboard-accessible horizon buttons, `aria-pressed` states). Framer Motion stagger animations.
+- **12 new tests** (489→501 total) — `knowledgeDecayPanel.test.ts` covering panel data pipeline: empty state (no cards, unreviewed cards), health scoring (healthy cards → high score, decayed cards → low score, bounded 0-100 across all horizons), horizon switching (monotonic risk growth, valid forecasts for all standard horizons), category risk aggregation (correct grouping, critical/warning urgency thresholds), and at-risk item ordering (urgency sort, integer retention bounds).
+
+## [0.19.1] - 2026-04-08
+
+### Added
+- **19 critical-path edge-case tests** (470→489 total) — Targets untested boundaries across three recently added modules: `knowledgeDecay` (future `lastReview` timestamps, custom `retentionTarget` boundaries, 100% decay health-score-zero scenario, Infinity guard behavior for both elapsed and stability, extremely stable card across all horizons), `learningVelocity` (`linearSlope` with empty/two-point/identical arrays, `recordSession` negative-itemsSeen rejection, zero-mastery velocity computation, varying itemsSeen density ratio), and `achievementNotifier` (manual dismiss resetting auto-dismiss timer chain, enqueue-during-auto-dismiss interleaving, duplicate achievement ID independence, full subscriber lifecycle state transitions).
+
+## [0.19.0] - 2026-04-07
+
+### Added
+- **Knowledge Decay Predictor** (`lib/knowledgeDecay.ts`) — Forward-looking engine that uses FSRS card stability to predict which items will drop below the 90% retention threshold and when. Computes per-item retrievability via the forgetting curve `R = e^(-t/S)`, solves for exact days-until-threshold breach, and groups at-risk items across 5 forecast horizons (1, 3, 7, 14, 30 days). Produces per-category risk scores (critical/warning/stable) and an overall knowledge health score (0-100). Pure functions, no side effects, injectable timestamps for testing.
+- **23 new tests** (447→470 total) — Covers `retrievability` (boundary values, NaN/negative/zero stability, decay monotonicity), `daysUntilDecay` (mathematical inverse verification, edge cases), `predictDecay` (at-risk identification, zero-rep skip, urgency sort order, category aggregation, critical threshold, health score, orphan items), and `fullDecayForecast` (horizon completeness, monotonic risk growth, empty input).
+
+## [0.18.5] - 2026-04-07
+
+### Changed
+- **README API coverage** — Added missing API reference tables for 3 lib modules that had prose descriptions but no structured function tables: `retentionCurve.ts` (6 functions: `ebbinghaus`, `bucketByInterval`, `findNearestBucket`, `computeRetentionCurve`, `retentionToSVG`, `pointsToPath`), `learningVelocity.ts` (4 functions: `getSessionSnapshots`, `recordSession`, `linearSlope`, `computeVelocity`), and `achievementNotifier.ts` (6 functions: `enqueue`, `dismiss`, `peek`, `pending`, `clear`, `subscribe`).
+- **Game Components table** — Added 4 missing components: `LearningVelocity`, `RetentionCurve`, `AchievementToast`, `SessionForecast`. All existed in the codebase but were described only in prose bullets, not in the structured props/description table developers ctrl+F for.
+
+## [0.18.4] - 2026-04-06
+
+### Added
+- **Auto-select integration tests** (`__tests__/autoSelect-integration.test.ts`) — 16 new tests (431→447 total) covering untested critical paths in the adaptive difficulty engine and session planner composition. Tests include: `computeRecommendation` cascade when hard<50% with medium data present (3 branches), recall-bonus 7-day boundary precision (exact boundary, just-under, FSRS vs itemScores divergence), `selectItems` boundary inputs (count=0, count>catalog, empty catalog), same-millisecond timestamp sort stability, catalog exhaustion (sessionSize > available items, estimated minutes accuracy), `hasReviewsDue` (due/empty/future-only), and three-phase deduplication under catalog pressure (item eligible for review + weak-category + new simultaneously).
+
+## [0.18.1] - 2026-04-06
+
+### Changed
+- **Achievement notification service** (`lib/achievementNotifier.ts`) — Extracted notification/display logic from the achievement system into a dedicated FIFO queue service. Manages sequential display of simultaneous unlocks with auto-dismiss (4s), sound integration (`playAchievement()` per toast), and a pub/sub API (`subscribe`/`enqueue`/`dismiss`/`clear`). Framework-agnostic core, consumed via `useSyncExternalStore` in the new `AchievementToastConnected` component which also shows a `+N` badge when multiple achievements are queued. Original `AchievementToast` preserved for backward compatibility.
+- **14 new tests** (417→431 total) — Covers enqueue (empty array rejection, single/batch queuing, sound-on-first-only), dismiss (queue advancement, empty-queue safety), auto-dismiss (4s timer, full queue drain), subscribe (enqueue/empty/unsubscribe notifications), and clear (flush + subscriber notification).
+
 ## [0.18.0] - 2026-04-05
 
 ### Added

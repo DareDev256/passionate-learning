@@ -1,8 +1,8 @@
 # Passionate Learning Suite
 
-10 web-based educational games that teach Gen AI concepts and tech fundamentals through gameplay. Each game is a standalone Next.js 16 app built from a shared template with unique mechanics, curriculum, and theme.
+7 web-based educational games that teach Gen AI concepts and tech fundamentals through gameplay. Each game is a standalone Next.js 16 app built from a shared template with unique mechanics, curriculum, and theme.
 
-[![Games](https://img.shields.io/badge/Games-10-6C63FF?style=flat-square)](https://github.com/DareDev256/passion-learning-suite)
+[![Games](https://img.shields.io/badge/Games-7-6C63FF?style=flat-square)](https://github.com/DareDev256/passion-learning-suite)
 [![Deployed](https://img.shields.io/badge/Deployed-Vercel-000000?style=flat-square&logo=vercel)](https://vercel.com)
 [![Stack](https://img.shields.io/badge/Stack-Next.js_16-000000?style=flat-square&logo=next.js)](https://nextjs.org)
 
@@ -10,21 +10,18 @@
 
 | # | Game | Repo | Live | What It Teaches |
 |---|------|------|------|-----------------|
-| 1 | **Prompt Craft** | [prompt-craft](https://github.com/DareDev256/prompt-craft) | [Play](https://prompt-craft-jet.vercel.app) | Prompt engineering — structure, constraints, iterative refinement |
-| 2 | **Token Prophet** | [token-prophet](https://github.com/DareDev256/token-prophet) | [Play](https://token-prophet.vercel.app) | How LLMs think — next-token prediction, probability, context windows |
-| 3 | **Hallucination Hunter** | [hallucination-hunter](https://github.com/DareDev256/hallucination-hunter) | [Play](https://hallucination-hunter.vercel.app) | AI output evaluation — spot factual errors, verify claims |
-| 4 | **Bias Buster** | [bias-buster](https://github.com/DareDev256/bias-buster) | [Play](https://bias-buster-five.vercel.app) | AI ethics — detect and measure bias across demographics |
-| 5 | **Tool Match** | [tool-match](https://github.com/DareDev256/tool-match) | [Play](https://tool-match-sable.vercel.app) | AI tool selection — match user intents to the right model/tool |
-| 6 | **Red Team Arena** | [red-team-arena](https://github.com/DareDev256/red-team-arena) | [Play](https://red-team-arena.vercel.app) | AI safety — ethical prompt injection, jailbreaks, defense |
+| 1 | **Prompt Craft** | _in this suite_ | [Play](https://prompt-craft-jet.vercel.app) | Prompt engineering — structure, constraints, iterative refinement |
+| 2 | **Token Prophet** | _in this suite_ | [Play](https://token-prophet.vercel.app) | How LLMs think — next-token prediction, probability, context windows |
+| 3 | **Hallucination Hunter** | _in this suite_ | [Play](https://hallucination-hunter.vercel.app) | AI output evaluation — spot factual errors, verify claims |
+| 4 | **Bias Buster** | _in this suite_ | [Play](https://bias-buster-five.vercel.app) | AI ethics — detect and measure bias across demographics |
+| 5 | **Tool Match** | _in this suite_ | [Play](https://tool-match-sable.vercel.app) | AI tool selection — match user intents to the right model/tool |
+| 6 | **Red Team Arena** | _in this suite_ | [Play](https://red-team-arena.vercel.app) | AI safety — ethical prompt injection, jailbreaks, defense |
 
-## Tech Fundamentals Games (4)
+## Tech Fundamentals Games (1)
 
 | # | Game | Repo | Live | What It Teaches |
 |---|------|------|------|-----------------|
-| 7 | **API Architect** | [api-architect](https://github.com/DareDev256/api-architect) | [Play](https://api-architect-gamma.vercel.app) | REST API design — methods, endpoints, status codes, debugging |
-| 8 | **Netrunner** | [netrunner](https://github.com/DareDev256/netrunner) | [Play](https://netrunner-gilt.vercel.app) | Networking — OSI layers, subnetting, ports, troubleshooting |
-| 9 | **CyberShield** | [cybershield](https://github.com/DareDev256/cybershield) | [Play](https://cybershield.vercel.app) | Cybersecurity — threats, defense, cryptography, incident response |
-| 10 | **Circuit Prophet** | [circuit-prophet](https://github.com/DareDev256/circuit-prophet) | [Play](https://circuit-prophet.vercel.app) | Hardware & electronics — Ohm's Law, logic gates, CPU architecture |
+| 7 | **Circuit Prophet** | _source not published_ | [Play](https://circuit-prophet.vercel.app) | Hardware & electronics — Ohm's Law, logic gates, CPU architecture |
 
 ## Shared Tech Stack
 
@@ -34,7 +31,7 @@
 - **Font**: Press Start 2P (pixel aesthetic)
 - **Spaced Repetition**: ts-fsrs (FSRS-4.5)
 - **Persistence**: localStorage (SSR-safe, configurable game ID via `configureStorage()`, input-validated against prototype pollution and injection)
-- **Testing**: Vitest (417 tests — storage, formatters, difficulty engine, curriculum, item scoring, enrichment integration, security hardening, social share + Web Share API + CWE-20 sanitization, player insights + edge cases + boundary coverage, spaced repetition, session planner + edge cases, session recap messages + threshold boundaries, auto-select integration, activity heatmap, category radar geometry, retention curve (Ebbinghaus + bucket matching + SVG mapping), daily challenge (deterministic seeding + bonus XP + localStorage persistence + expiry + corruption recovery), achievements (idempotent unlock, tier gating, time-of-day mocking, localStorage validation, trophy case sorting), sound engine (Web Audio mock, oscillator counts per sound, mute gating, volume scaling, preference persistence, malformed JSON recovery), session forecast (composition math, reason tagging, percentage segments, prompt truncation, priority ordering), combo system (tier resolution + boundary transitions + peak tracking + decay timer + XP stacking), storage integrity (prototype pollution write-path rejection, checkMastery corruption recovery, analytics edge cases, streak corruption, itemScores deep validation), coverage gaps (memoryTier boundary precision + updateItemScore accumulation + prototype pollution via Object.hasOwn + analytics out-of-order events + describeSession singular/plural grammar), boundary value analysis + prototype pollution input vectors + corruption recovery, storage-security integration, learning velocity (linearSlope math + session storage CRUD + cap trimming + malformed recovery + trend detection + velocity averages), edge cases — all passing)
+- **Testing**: Vitest (549 tests — storage, formatters, difficulty engine, curriculum, item scoring, enrichment integration, security hardening, social share + Web Share API + CWE-20 sanitization, player insights + edge cases + boundary coverage, spaced repetition, session planner + edge cases, session recap messages + threshold boundaries, auto-select integration, activity heatmap, category radar geometry, retention curve (Ebbinghaus + bucket matching + SVG mapping), daily challenge (deterministic seeding + bonus XP + localStorage persistence + expiry + corruption recovery), achievements (idempotent unlock, tier gating, time-of-day mocking, localStorage validation, trophy case sorting), achievement notifier (FIFO queue, auto-dismiss, sound-on-first, subscribe/unsubscribe, clear/flush), sound engine (Web Audio mock, oscillator counts per sound, mute gating, volume scaling, preference persistence, malformed JSON recovery), session forecast (composition math, reason tagging, percentage segments, prompt truncation, priority ordering), combo system (tier resolution + boundary transitions + peak tracking + decay timer + XP stacking), storage integrity (prototype pollution write-path rejection, checkMastery corruption recovery, analytics edge cases, streak corruption, itemScores deep validation), coverage gaps (memoryTier boundary precision + updateItemScore accumulation + prototype pollution via Object.hasOwn + analytics out-of-order events + describeSession singular/plural grammar), boundary value analysis + prototype pollution input vectors + corruption recovery, storage-security integration, learning velocity (linearSlope math + session storage CRUD + cap trimming + malformed recovery + trend detection + velocity averages), identifier parsing (multi-segment categories + prototype pollution + round-trip consistency + type guards + edge cases), edge cases, critical-path edge cases, knowledge decay panel (health scoring boundaries + horizon switching monotonicity + category risk aggregation + urgency thresholds + at-risk sort order + retention percentage validation), recall rewards (claimable 2×/3× detection + upcoming window lookahead + tier sorting + boundary precision + custom baseXP + countRewards aggregation + bulk performance), auto-select critical paths (zero-timestamp FSRS guards + fractional slot rounding + reviewCount arithmetic + dominantReason tie-breaking + oldest-seen ranking + threshold precision), daily challenge banner (data contract validation + completed state rendering + countdown timer data + category display formatting + single-item catalog edge cases) — all passing)
 - **Session UI**: `SessionBanner` component with animated progress bar, reason tags (review/bonus/weak/new), and composition pills
 - **Session Forecast** — Pre-session overview screen visualizing the auto-select plan: stacked composition bar, scrollable item queue with reason tags, recall bonus callout, estimated time, and "BEGIN SESSION" CTA. Builds metacognitive awareness by explaining *why* each item was selected.
 - **Session Planning**: Smart auto-select via `useSessionPlanner()` hook — FSRS reviews (recall-bonus detection uses authoritative FSRS `lastReview` timestamp) + weak-category targeting + difficulty-matched new content + `SessionForecast` pre-session preview + `SessionBanner` progress UI + `SessionRecap` post-session debrief with memory strength meter
@@ -57,12 +54,14 @@ Every game inherits from the `template/` directory:
 - **Activity Heatmap** — GitHub-style pixel-art calendar showing daily learning activity over 12 weeks, with intensity mapping, best streak stats, and hover tooltips
 - **Category Radar** — SVG radar chart with neon glow showing mastery polygon across all categories, animated with Framer Motion springs
 - **Retention Curve** — Animated Ebbinghaus forgetting curve visualization comparing theoretical memory decay against actual player retention at 0/1/3/7/14/30-day intervals, with neon SVG rendering, hover tooltips, and color-coded data points (green = beating the curve, red = below)
-- **Daily Challenge** — deterministic date-seeded challenge (same for all players), rotating focus categories, streak-aware bonus XP (1.5×–3×), perfect accuracy bonus, midnight expiry countdown
+- **Daily Challenge** — deterministic date-seeded challenge (same for all players), rotating focus categories, streak-aware bonus XP (1.5×–3×), perfect accuracy bonus, midnight expiry countdown. `DailyChallengeBanner` component surfaces the challenge as a player-facing engagement hook with live countdown timer, focus category display, animated bonus multiplier badge, completion results with perfect score detection, and "START CHALLENGE" CTA. Integrated into PlayerInsights dashboard
 - **Combo System** — In-session consecutive-correct-answer multiplier with 4 tiers (warm 2×, hot 3×, fire 4×, ultra 5×). Spring-animated `ComboMeter` HUD with tier-specific neon glow. 8-second decay timer. Stacks with recall multipliers for up to 15× XP
-- **Achievement System** — 11 unlockable achievements across bronze/silver/gold tiers. Rewards behaviors that drive learning: streaks, retention, mastery, time-of-day play. Variable reward schedule (Duolingo-inspired). Toast notification on unlock, trophy case display. 22 tests covering idempotent unlocks, tier sorting, time-mocking, localStorage validation.
+- **Achievement System** — 11 unlockable achievements across bronze/silver/gold tiers. Rewards behaviors that drive learning: streaks, retention, mastery, time-of-day play. Variable reward schedule (Duolingo-inspired). FIFO notification queue with auto-dismiss, sound integration, and `+N` badge for simultaneous unlocks. Trophy case display. `AchievementToastConnected` self-wires to the queue via `useSyncExternalStore`. 36 tests covering idempotent unlocks, tier sorting, time-mocking, localStorage validation, queue management, auto-dismiss timing, and subscriber lifecycle.
 - **Learning Velocity** — Session-over-session performance tracking with SVG sparkline visualization. Computes mastery velocity (mastered/seen ratio) and trend direction (accelerating/decelerating/cruising/warming up) via least-squares linear regression. Neon-glow sparkline, endpoint dot, 3 stat cells. 13 tests.
+- **Knowledge Decay Panel** — Interactive FSRS-powered dashboard showing knowledge health as an animated SVG ring (0-100), per-category risk breakdown (critical/warning/stable), and at-risk item list with retention dots and days-until-threshold countdowns. Horizon selector (1/3/7/14/30 days) lets players see how their memory will hold up over time
 - **Analytics** — retention tracking, mastery metrics, per-question stats
-- **Player Insights** — visual analytics dashboard showing mastery rate, learning velocity sparkline, category strengths, retention recall bars, and weakest items needing review
+- **Recall Rewards Tracker** — Surfaces the delayed-reward XP system as player-facing countdowns. Shows which items are approaching 7-day (2×) and 30-day (3×) recall bonus windows, plus items claimable now with animated "CLAIM NOW" badges. Drives return visits by showing upcoming XP opportunities. Integrated into PlayerInsights dashboard
+- **Player Insights** — visual analytics dashboard showing mastery rate, learning velocity sparkline, recall rewards tracker, category strengths, retention recall bars, and weakest items needing review
 - **Social Share Cards** — retro-styled score cards with Web Share API (mobile) + clipboard fallback (desktop)
 
 ## Security
@@ -76,6 +75,60 @@ The storage layer includes runtime hardening against client-side attacks:
 - **Share text sanitization** — Game names in social share output are stripped of control characters and newlines, truncated to 100 chars, preventing content injection in share previews
 - **Deserialization hardening** — All `JSON.parse()` paths (progress, mastery, FSRS, analytics) validate structure, strip dangerous keys, and type-check every field before use
 - **Event type whitelist** — Only the 5 defined learning event types are accepted
+
+## Auto-Select Architecture
+
+The auto-select system is the template's core learning engine — it decides *what* to study and *why*, so players always get the most impactful session. Here's how the pieces connect:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    useSessionPlanner()                       │
+│  React hook — sequential item consumption, advance/skip     │
+│  Calls planSession() on mount, exposes progress + replan    │
+└─────────────┬───────────────────────────────────────────────┘
+              │ builds plan from 3 signals:
+              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    planSession()                             │
+│  lib/sessionPlanner.ts — the orchestrator                   │
+│                                                             │
+│  Phase 1: FSRS review queue (overdue first, recall bonuses) │
+│  Phase 2: Weak category drills (<70% accuracy)              │
+│  Phase 3: Difficulty-matched new content                    │
+│                                                             │
+│  Output: SessionPlan { items[], counts, estimatedMinutes }  │
+└──────┬──────────────┬──────────────────┬────────────────────┘
+       │              │                  │
+       ▼              ▼                  ▼
+┌──────────────┐ ┌──────────────┐ ┌──────────────────────┐
+│ getReview    │ │ computeCat   │ │ analyzeDifficulty()  │
+│ Queue()      │ │ Strengths()  │ │ + selectItems()      │
+│              │ │              │ │                      │
+│ spacedRep.ts │ │ insights.ts  │ │ difficulty.ts        │
+│ FSRS-4.5     │ │ per-category │ │ Kumon-style tier     │
+│ due/upcoming │ │ accuracy     │ │ ladder (easy/med/    │
+│ sorted by    │ │ strong/weak  │ │ hard), 85% promote,  │
+│ overdue days │ │ analysis     │ │ 50% demote          │
+└──────┬───────┘ └──────┬───────┘ └──────────┬───────────┘
+       │                │                     │
+       └────────────────┴─────────────────────┘
+                        │
+                        ▼
+              ┌──────────────────┐
+              │   storage.ts     │
+              │ getProgress()    │
+              │ getFSRSCards()   │
+              │ itemScores       │
+              └──────────────────┘
+```
+
+**Data flow**: `storage.ts` holds all player state → `planSession()` reads FSRS cards, item scores, and the content catalog → it delegates to the review queue, category analysis, and difficulty engine → the resulting `SessionPlan` feeds into `SessionForecast` (pre-session preview), `SessionBanner` (in-session progress), and `SessionRecap` (post-session debrief).
+
+**Key design decisions**:
+- **Reviews always come first** — FSRS overdue items get priority 0, ensuring spaced repetition isn't skipped for novelty
+- **Recall bonuses are motivational** — Items unseen for 7+ days are tagged `recall-bonus` and award 2×/3× XP, incentivizing long-term retention
+- **Weak categories get a dedicated slot** — The `weakCategoryBoost` ratio (default 30% of new slots) ensures struggling areas get targeted practice
+- **Deduplication across phases** — Items selected in Phase 1 are excluded from Phases 2 and 3 via a shared `usedIds` set
 
 ## Repo Structure
 
@@ -281,6 +334,65 @@ Pure functions for post-session motivational feedback. Extracted from `SessionRe
 | `getRecapMessage(plan)` | Select motivational text based on session composition. Recall-bonus count (≥2) overrides dominant reason. Returns an empty-session fallback when `plan.items` is empty. |
 | `memoryTier(strength)` | Map 0–100 memory strength to tier: **Strong** (≥75), **Building** (≥40), **Fragile** (>0), **New** (0). Returns `label`, `color`, and `barColor` Tailwind tokens for the strength meter. |
 
+### Retention Curve (`template/src/lib/retentionCurve.ts`)
+
+Pure functions for computing Ebbinghaus-style forgetting curves from real learning events. No side effects, no localStorage access.
+
+| Function | Description |
+|----------|-------------|
+| `ebbinghaus(day, stability?)` | Ebbinghaus forgetting model: `R = e^(-t/S)`. Returns 0–100 retention %. Default stability 3.5 (untrained learner). Guards against NaN, negative, and zero-stability inputs. |
+| `bucketByInterval(events)` | Group review events into nearest `RETENTION_DAYS` bucket (0/1/3/7/14/30) using adaptive thresholds. Returns per-bucket correct/total counts. |
+| `findNearestBucket(days)` | Match a day count to the closest retention interval. Tighter thresholds for small intervals (±0.5 for day 0–1), looser for large (±40% for day 7+). Returns `null` if no bucket matches. |
+| `computeRetentionCurve(events)` | Full retention curve: theoretical Ebbinghaus predictions + actual player data at each interval. Returns points, weighted overall retention, and total review count. |
+| `retentionToSVG(day, retention, width, height, padding?)` | Map a retention point to SVG coordinates. X = days (0–30), Y = retention (0–100). Default padding 32px. |
+| `pointsToPath(coords)` | Generate SVG `<path d="...">` string with monotone cubic bezier interpolation for smooth decay curves. |
+
+### Learning Velocity (`template/src/lib/learningVelocity.ts`)
+
+Session-over-session performance tracking. Answers: "Am I learning faster, or just grinding?" Pure functions + localStorage persistence. SSR-safe.
+
+| Function | Description |
+|----------|-------------|
+| `getSessionSnapshots()` | Load up to 30 stored session snapshots from localStorage. Filters malformed entries. SSR-safe (returns `[]` on server). |
+| `recordSession(snapshot)` | Persist a session snapshot. Caps at 30 entries (FIFO). Rejects empty sessions (`itemsSeen ≤ 0`). No-op during SSR. |
+| `linearSlope(values)` | Least-squares linear regression slope. Positive = trending up, negative = trending down. Returns 0 for fewer than 2 values. |
+| `computeVelocity()` | Full velocity report: current/average mastery velocity, trend direction (improving/declining/steady/insufficient), regression slope, and all session snapshots. Requires 3+ sessions for trend detection. |
+
+### Knowledge Decay Predictor (`template/src/lib/knowledgeDecay.ts`)
+
+Forward-looking decay engine that predicts which items will drop below retention threshold using FSRS card stability. Forecasts across 5 horizons (1, 3, 7, 14, 30 days) with per-category risk scoring and overall knowledge health. Pure functions, no side effects.
+
+| Function | Description |
+|----------|-------------|
+| `retrievability(daysSinceReview, stability)` | FSRS forgetting curve: `R = e^(-t/S)`. Returns 0–1 retention fraction. Handles zero/negative/NaN stability safely. |
+| `daysUntilDecay(stability, target?)` | Solves for days until retention drops to target (default 0.9). Mathematical inverse of retrievability. |
+| `predictDecay(cards, items, horizonDays, now?, target?)` | Predict which items will breach retention threshold within the horizon. Returns sorted at-risk items, per-category risk aggregates (critical/warning/stable), and health score (0–100). |
+| `fullDecayForecast(cards, items, now?)` | Generate forecasts across all 5 standard horizons in one call. Longer horizons always show equal or more at-risk items. |
+
+### Recall Rewards (`template/src/lib/recallRewards.ts`)
+
+Surfaces the delayed-reward XP system (1×/2×/3× recall bonuses) as player-facing reward windows. Scans item scores to find claimable and upcoming bonus opportunities. Pure functions, injectable timestamps for testing.
+
+| Function | Description |
+|----------|-------------|
+| `computeRecallRewards(scores, lookahead?, baseXP?, now?)` | Scans all scored items for recall bonus eligibility. Items 7+ days → 2× claimable, 30+ days → 3× claimable. Items approaching 7-day window within lookahead → upcoming. Returns sorted arrays + total claimable XP. |
+| `countRewards(summary)` | Total claimable + upcoming rewards. Useful for badge counts on navigation. |
+
+### Achievement Notifier (`template/src/lib/achievementNotifier.ts`)
+
+FIFO notification queue bridging achievement unlocks to display. Framework-agnostic pub/sub core — consumed via `useSyncExternalStore` in `AchievementToastConnected`.
+
+| Function | Description |
+|----------|-------------|
+| `enqueue(achievements)` | Push unlocked achievements into the queue. Plays `playAchievement()` sound on first entry. No-op for empty arrays. |
+| `dismiss()` | Dismiss current notification, advance to next (with sound). Clears auto-dismiss timer. |
+| `peek()` | Read the front-of-queue notification without consuming it. Returns `null` if idle. |
+| `pending()` | Number of queued notifications (including the one currently displayed). |
+| `clear()` | Flush entire queue and notify all subscribers. |
+| `subscribe(fn)` | Subscribe to queue state changes. Returns an unsubscribe function. Fires on enqueue, dismiss, and clear. |
+
+**Auto-dismiss**: Each notification auto-dismisses after 4 seconds, advancing to the next queued achievement.
+
 ### Components
 
 All components live under `template/src/components/` and are split into `ui/` (reusable primitives) and `game/` (domain-specific).
@@ -307,6 +419,12 @@ All components live under `template/src/components/` and are split into `ui/` (r
 | `ActivityHeatmap` | `progress`, `weeks?` | Pixel-art activity calendar (12 weeks default). Aggregates `LearningEvent` timestamps + `itemScore.lastSeen` into daily intensity grid with hover tooltips, streak/active-day stats, and staggered entrance animation. |
 | `CategoryRadar` | `strengths`, `size?` | SVG radar chart visualizing category mastery as a neon polygon with concentric grid, axis labels, animated fill, and glow effects. Requires 3+ categories. |
 | `ComboMeter` | `combo` | Spring-animated HUD showing live combo count, multiplier badge, and tier label. Tier-specific neon glow (warm→hot→fire→ultra). ARIA live region. Appears at 2+ combo, top-center positioned. |
+| `LearningVelocity` | — | SVG sparkline showing accuracy trend across sessions. Trend badge (▲ accelerating / ▼ decelerating / ● cruising / ◌ warming up), neon endpoint dot, 3 stat cells (this session / avg mastery / session count). |
+| `RetentionCurve` | `events` | Animated Ebbinghaus forgetting curve: theoretical decay line vs actual player retention at 0/1/3/7/14/30-day intervals. Color-coded dots (green = beating curve, red = below). Hover tooltips. |
+| `AchievementToast` | `achievement`, `onDismiss` | Single achievement notification with icon, name, description, and tier badge. Pixel-border styling with slide-in animation. |
+| `SessionForecast` | `plan`, `description`, `onStart` | Pre-session overview: stacked composition bar, scrollable item queue with reason tags, recall bonus callout, estimated time, and "BEGIN SESSION" CTA. Empty-state messaging when all caught up. |
+| `KnowledgeDecayPanel` | `items` | FSRS-powered knowledge health dashboard. Animated SVG health ring (0-100, spring physics), horizon selector (1/3/7/14/30 days), per-category risk breakdown with urgency badges (critical/warning/stable), and scrollable at-risk item list with retention dots and days-until-threshold countdowns. Connects `knowledgeDecay` engine to player-facing UI. |
+| `RecallRewards` | — | Delayed-reward XP tracker showing claimable (7d/30d recall bonuses) and upcoming reward windows with tier badges (2×/3×), animated pulsing "CLAIM NOW" indicators, and total claimable XP counter. Integrated into PlayerInsights. |
 
 ### React Hooks
 
