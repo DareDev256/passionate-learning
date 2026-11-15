@@ -1,10 +1,27 @@
-<p align="center"><img src="app/public/og.png" alt="Passionate Learning: learn AI in 60-second rounds" width="720"></p>
+# Passionate Learning: free AI learning game
 
-# Passionate Learning
+Passionate Learning is a free, open-source AI learning game for anyone who wants to understand AI and tech: 60-second rounds of cards that ask before they explain, a stickman that reacts to every answer, and no streak to lose.
 
-**A free learning game about AI and tech. 60-second rounds. Stickman memes. A System that levels you up. No streak guilt.**
+<img src="docs/screenshots/2026-11-15_ai-learning-game-home-and-round.png" width="760" alt="Passionate Learning on a phone: the home screen with the daily quest and worlds, and a Prompt Dojo card mid-round with the 60-second timer">
 
 **Play:** https://passionate-learning.vercel.app · install it on your phone from the browser menu (Add to Home Screen).
+
+## Quick start
+
+```bash
+git clone https://github.com/DareDev256/passionate-learning.git
+cd passionate-learning/app
+npm install
+npm run dev          # http://localhost:3000
+```
+
+License: MIT, see [LICENSE](LICENSE).
+
+---
+
+<p align="center"><img src="app/public/og.png" alt="Passionate Learning: learn AI in 60-second rounds" width="720"></p>
+
+**A free learning game about AI and tech. 60-second rounds. Stickman memes. A System that levels you up. No streak guilt.**
 
 Passionate Learning is one app with a growing catalogue of **worlds**. Every world teaches one thing through short rounds of cards that ask before they explain. A stickman reacts to every answer, a meme explains the idea, and old cards come back right before you'd forget them.
 
