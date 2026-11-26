@@ -14,8 +14,11 @@ Exit codes: 0 queue drained or nothing due · 75 stopped at the cap with items l
             1 something is wrong: a slot that has already passed, a failed read-back, a missing file. Posts to #alerts.
 The cap is not an alert by itself; a cap that will make a slot miss IS (any pending slot within 6 h).
 Run with ~/.local/share/many-roads-growth/venv/bin/python. --dry-run lists what it would do.
+YT_PREUPLOAD (optional, 2026-11-26): a command run as `<cmd> <mp4> [<publish_at>]` before each upload; a non-zero exit skips
+that item and turns the run red. Train With Rawraw sets it to its audio gate (shortiie-raw youtube/tools/yt_audio.py
+gate-upload: room sound muted + own licensed bed, Content ID). Unset = unchanged behaviour.
 """
-import json, sys, time, datetime as dt
+import json, shlex, subprocess, sys, time, datetime as dt
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from yt_track import send, embed  # one Discord path for the channel tools
@@ -33,6 +36,7 @@ CHANNEL = os.environ.get('YT_CHANNEL', 'Passionate Learning')  # the token must 
 CATEGORY = os.environ.get('YT_CATEGORY', '27')                  # 27 Education; 17 Sports for Train With Rawraw
 SLOT_HOURS = os.environ.get('YT_SLOTS', '12,16,23').split(',')   # UTC hours a re-slot may use
 DRY = '--dry-run' in sys.argv
+PREUPLOAD = shlex.split(os.environ.get('YT_PREUPLOAD', ''))
 now = dt.datetime.now(dt.timezone.utc)
 
 def read(p): return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
@@ -95,6 +99,10 @@ if DRY:
 
 capped = False
 for q in live:
+    if PREUPLOAD:
+        g = subprocess.run(PREUPLOAD + [q['mp4']] + ([q['publish_at']] if q.get('publish_at') else []), capture_output=True, text=True)
+        if g.returncode != 0:
+            problems.append(f"{q['ep']}: refused by the pre-upload gate, not uploaded: {(g.stdout + g.stderr).strip()[-400:]}"); continue
     body = {'snippet': {'title': q['title'], 'description': Path(q['description_file']).read_text().strip(), 'categoryId': CATEGORY,
                         'tags': [t.strip() for t in q.get('tags', '').split(',') if t.strip()], 'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
             'status': {'privacyStatus': q.get('privacy', 'private'), 'selfDeclaredMadeForKids': False}}
