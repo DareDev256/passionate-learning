@@ -10,6 +10,8 @@
 Run with ~/.local/share/many-roads-growth/venv/bin/python. Refuses to act unless the token's channel is named Passionate Learning.
 """
 import argparse, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from yt_guard import old_host
 from pathlib import Path
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
@@ -48,6 +50,8 @@ def cmd_whoami(_):
 def read(f): return Path(f).read_text().strip() if f else ''
 
 def cmd_upload(a):
+    bad = old_host(a.title, read(a.description_file), a.tags)
+    if bad: sys.exit(f'refusing: the title, description or tags carry {bad}')
     y = api(); channel(y)
     body = {'snippet': {'title': a.title, 'description': read(a.description_file), 'categoryId': '27',  # Education
                         'tags': [t.strip() for t in (a.tags or '').split(',') if t.strip()], 'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},

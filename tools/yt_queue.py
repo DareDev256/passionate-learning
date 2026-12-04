@@ -22,6 +22,7 @@ import json, shlex, subprocess, sys, time, datetime as dt
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from yt_track import send, embed  # one Discord path for the channel tools
+from yt_guard import old_host
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
@@ -99,6 +100,8 @@ if DRY:
 
 capped = False
 for q in live:
+    bad = old_host(q['title'], Path(q['description_file']).read_text(), q.get('tags'))
+    if bad: problems.append(f"{q['ep']}: not uploaded, its text carries {bad}"); continue
     if PREUPLOAD:
         g = subprocess.run(PREUPLOAD + [q['mp4']] + ([q['publish_at']] if q.get('publish_at') else []), capture_output=True, text=True)
         if g.returncode != 0:

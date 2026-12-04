@@ -4,7 +4,7 @@ Passionate Learning is a free, open-source AI learning game for anyone who wants
 
 <img src="docs/screenshots/2026-11-15_ai-learning-game-home-and-round.png" width="760" alt="Passionate Learning on a phone: the home screen with the daily quest and worlds, and a Prompt Dojo card mid-round with the 60-second timer">
 
-**Play:** https://passionate-learning.vercel.app · install it on your phone from the browser menu (Add to Home Screen).
+**Play:** https://passionate-learning.pages.dev · install it on your phone from the browser menu (Add to Home Screen).
 
 ## Quick start
 

@@ -4,7 +4,7 @@ import { ServiceWorker } from "@/components/ServiceWorker";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://passionate-learning.vercel.app"),
+  metadataBase: new URL("https://passionate-learning.pages.dev"),
   title: "Passionate Learning | Learn AI in 60-second rounds",
   description: "A free learning game about AI and tech, drawn in stickman. 60-second rounds, a System that levels you up, memes that explain, no streak that punishes you. Built in the open.",
   applicationName: "Passionate Learning",

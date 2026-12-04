@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Build, deploy the static export to Vercel (project passionate-learning), verify headers and content live.
+# Build and deploy the static export to Cloudflare Pages (project passionate-learning).
 set -e
 cd "$(dirname "$0")"
 npx tsx scripts/validate-content.ts
@@ -15,8 +15,8 @@ cat > out/vercel.json <<'JSON'
     { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" } ] },
     { "source": "/sw.js", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] } ] }
 JSON
-mkdir -p out/.vercel
-[ -f .vercel-project.json ] && cp .vercel-project.json out/.vercel/project.json
-cd out && timeout 600 /Users/t./.bun/bin/vercel deploy --prod --yes --scope daredev256s-projects > /tmp/pl-deploy.log 2>&1 || { tail -20 /tmp/pl-deploy.log; exit 1; }
-[ -f .vercel/project.json ] && cp .vercel/project.json ../.vercel-project.json
-grep -oE "https://[a-z0-9.-]+\.vercel\.app" /tmp/pl-deploy.log | tail -2
+# Cloudflare Pages since 2026-12-04: the header file above is converted to _headers, then dropped.
+python3 "$HOME/.claude/skills/cloudflare-pages-deploy/scripts/vercel-json-to-pages.py" out/vercel.json out
+rm out/vercel.json
+npx --yes wrangler@4 pages deploy out --project-name=passionate-learning --branch=main > /tmp/pl-deploy.log 2>&1 || { tail -20 /tmp/pl-deploy.log; exit 1; }
+tail -2 /tmp/pl-deploy.log
